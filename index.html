@@ -98,8 +98,8 @@ footer div{max-width:1240px;margin:auto;padding:24px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}#q{flex:1 1 120px}.bar .in{flex-wrap:wrap;row-gap:8px;padding:8px 14px}.bar .scroll{order:3;flex:1 1 100%}html{scroll-padding-top:112px}}
 @media(prefers-reduced-motion:reduce){.stage *{animation-play-state:paused!important}}
 </style>
-<script src="v2/i18n.js?v=1797399365"></script>
-<script src="v2/i18n_en.js?v=1797399365"></script>
+<script src="v2/i18n.js?v=1797399700"></script>
+<script src="v2/i18n_en.js?v=1797399700"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script>
 {
@@ -3839,16 +3839,16 @@ draw(el){
 
 }
 </script>
-<script src="v2/a3d.js?v=1797399365"></script>
-<script src="v2/3d_arch.js?v=1797399365"></script>
-<script src="v2/3d_comp.js?v=1797399365"></script>
-<script src="v2/3d_extra.js?v=1797399365"></script>
-<script src="v2/3d_flat.js?v=1797399365"></script>
-<script src="v2/3d_lens.js?v=1797399365"></script>
-<script src="v2/3d_light.js?v=1797399365"></script>
-<script src="v2/3d_material.js?v=1797399365"></script>
-<script src="v2/3d_motion.js?v=1797399365"></script>
-<script src="v2/3d_scene_lc.js?v=1797399365"></script>
+<script src="v2/a3d.js?v=1797399700"></script>
+<script src="v2/3d_arch.js?v=1797399700"></script>
+<script src="v2/3d_comp.js?v=1797399700"></script>
+<script src="v2/3d_extra.js?v=1797399700"></script>
+<script src="v2/3d_flat.js?v=1797399700"></script>
+<script src="v2/3d_lens.js?v=1797399700"></script>
+<script src="v2/3d_light.js?v=1797399700"></script>
+<script src="v2/3d_material.js?v=1797399700"></script>
+<script src="v2/3d_motion.js?v=1797399700"></script>
+<script src="v2/3d_scene_lc.js?v=1797399700"></script>
 
 <script>{for(const t of window.TERMS){const f=window.A3&&window.A3[t.id];if(f){t.draw2=t.draw;t.is3d=true;t.draw=el=>{el.__fb=t.draw2;return window.NO3D?t.draw2(el):f(el)}}}}</script>
 <script>
@@ -3885,9 +3885,10 @@ main.addEventListener('keydown',e=>{const s=e.target.closest('.stage');if(s&&(e.
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>stop(ds));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.addEventListener('click',async e=>{const b=e.target.closest('.cp[data-c]');if(!b)return;const t=byN(+b.dataset.c);try{await navigator.clipboard.writeText(t.prompt);b.textContent=U('복사됨','Copied')}catch(_){b.textContent=U('실패','Failed')}setTimeout(()=>b.textContent=U('복사','Copy'),1400)});
+const copyText=async v=>{try{await navigator.clipboard.writeText(v);return}catch(_){}const ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';const fe0=document.activeElement;(dlg.open?dlg:document.body).appendChild(ta);ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,v.length);const ok=document.execCommand('copy');ta.remove();try{fe0&&fe0.focus({preventScroll:true})}catch(_){}if(!ok)throw new Error('copy')};
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp[data-c]');if(!b)return;const t=byN(+b.dataset.c);try{await copyText(t.prompt);b.textContent=U('복사됨','Copied')}catch(_){b.textContent=U('실패','Failed')}setTimeout(()=>b.textContent=U('복사','Copy'),1400)});
 const q=document.getElementById('q'),empty=document.getElementById('empty');
-let onlyFav=false;const filt=()=>{const v=q.value.trim().toLowerCase();let any=0;document.querySelectorAll('.card').forEach(c=>{const t=byN(+c.dataset.n);const hit=(!onlyFav||fav.has(t.id))&&(!v||t.hay.includes(v));c.classList.toggle('hide',!hit);any+=hit});document.querySelectorAll('#main section').forEach(s=>s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')));empty.classList.toggle('hide',!!any)};q.addEventListener('input',filt);
+let onlyFav=false;const filt=()=>{const v=q.value.trim().toLowerCase();let any=0;document.querySelectorAll('.card').forEach(c=>{const t=byN(+c.dataset.n);const hit=(!onlyFav||fav.has(t.id))&&(!v||t.hay.includes(v));c.classList.toggle('hide',!hit);any+=hit});document.querySelectorAll('#main section').forEach(s=>s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')));empty.classList.toggle('hide',!!any);if(!any){if(!empty.dataset.def)empty.dataset.def=empty.innerHTML;empty.innerHTML=onlyFav&&!fav.size&&!v?U('아직 저장한 용어가 없습니다. 카드의 ☆을 눌러 저장하세요.','Nothing saved yet. Tap ☆ on a card to save it.'):empty.dataset.def}};q.addEventListener('input',filt);
 const favB=document.getElementById('fav'),fc=document.getElementById('fc'),chips=document.getElementById('chips'),out=document.getElementById('out'),subj=document.getElementById('subj'),hint=document.getElementById('hint');
 try{subj.value=localStorage.getItem('vt-subj')||subj.value}catch(_){}
 const byId=id=>T.find(t=>t.id===id);
@@ -3897,15 +3898,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sv');if(b)setFa
 favB.onclick=()=>{onlyFav=!onlyFav;favB.setAttribute('aria-pressed',onlyFav);filt();if(onlyFav)document.getElementById('main').scrollIntoView()};
 subj.addEventListener('input',()=>{try{localStorage.setItem('vt-subj',subj.value)}catch(_){}compose()});
 document.getElementById('clr').onclick=()=>{[...fav].forEach(id=>setFav(id,false))};
-document.getElementById('cpo').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(out.textContent);b.textContent=U('복사됨','Copied')}catch(_){b.textContent=U('복사 실패','Copy failed')}setTimeout(()=>b.textContent=U('프롬프트 복사','Copy prompt'),1400)};
+document.getElementById('cpo').onclick=async e=>{const b=e.currentTarget;try{await copyText(out.textContent);b.textContent=U('복사됨','Copied')}catch(_){b.textContent=U('복사 실패','Copy failed')}setTimeout(()=>b.textContent=U('프롬프트 복사','Copy prompt'),1400)};
 compose();
 const fs=document.getElementById('fs'),fn=document.getElementById('fn'),fe=document.getElementById('fe');
 const picks=[1,23,27,37,71,77,88,21,5,65].map(n=>byN(n)).filter(Boolean);let k=0;
-const show=()=>{if(!picks.length)return;const t=picks[k++%picks.length];run(fs,t);fn.textContent=t.name;fe.textContent=t.sub};
+const show=()=>{if(!picks.length)return;const t=picks[k++%picks.length];run(fs,t);fn.textContent=t.name;fe.textContent=t.sub;fs.setAttribute('aria-label',U(t.name+' 크게 보기','Enlarge '+t.name))};
 show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(show,7000);
-fs.style.cursor='zoom-in';fs.onclick=()=>{const t=picks[(k-1)%picks.length];if(t)open(t.n)};
+fs.style.cursor='zoom-in';fs.setAttribute('role','button');fs.tabIndex=0;const fo=()=>{const t=picks[(k-1)%picks.length];if(t)open(t.n)};fs.onclick=fo;fs.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fo()}};
 }
 </script>
-<script type="module">import("./v2/g3d.js?v=1797399365").catch(e=>{console.warn("3D off",e);window.NO3D=true;dispatchEvent(new Event("g3-ready"))})</script>
+<script type="module">import("./v2/g3d.js?v=1797399700").catch(e=>{console.warn("3D off",e);window.NO3D=true;dispatchEvent(new Event("g3-ready"))})</script>
 </body>
 </html>
