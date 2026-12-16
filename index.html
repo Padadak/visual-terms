@@ -50,6 +50,7 @@ section h2 small{font:600 15px/1 "Inter Tight",sans-serif;color:var(--coral)}
 .pr{margin-top:auto;padding-top:8px;display:flex;gap:8px;align-items:flex-start}
 .pr code{flex:1;font:13px/1.45 ui-monospace,Menlo,monospace;background:light-dark(#f1f6f3,#0c1513);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
 button{font:inherit;cursor:pointer}
+.lg{flex:none;min-height:40px;min-width:64px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;white-space:nowrap}.lg:focus-visible{outline:2px solid var(--coral)}
 .cp{flex:none;min-height:36px;min-width:52px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px}
 .cp:focus-visible,.x:focus-visible{outline:2px solid var(--coral)}
 .hide{display:none!important}
@@ -86,8 +87,8 @@ footer div{max-width:1240px;margin:auto;padding:24px 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}#q{flex:1 1 120px}.bar .in{flex-wrap:wrap;row-gap:8px;padding:8px 14px}.bar .scroll{order:3;flex:1 1 100%}html{scroll-padding-top:112px}}
 @media(prefers-reduced-motion:reduce){.stage *{animation-play-state:paused!important}}
 </style>
-<script src="v2/i18n.js?v=1797395558"></script>
-<script src="v2/i18n_en.js?v=1797395558"></script>
+<script src="v2/i18n.js?v=1797399030"></script>
+<script src="v2/i18n_en.js?v=1797399030"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script>
 {
@@ -119,7 +120,7 @@ window.ease={io:t=>t<.5?2*t*t:1-(-2*t+2)**2/2,o3:t=>1-(1-t)**3,i3:t=>t**3,clamp:
   <figure class="feat" style="margin:0"><div class="stage" id="fs"></div><figcaption><b id="fn"></b><span id="fe"></span></figcaption></figure>
  </div>
 </header>
-<div class="bar"><div class="in"><nav class="scroll" id="nav"></nav><button id="lang" class="cp" style="min-height:40px"></button><button id="fav" aria-pressed="false"><span data-en="★ Saved">★ 저장</span> <span id="fc">0</span></button><input id="q" type="search" placeholder="용어 검색" aria-label="용어 검색" data-en-ph="Search terms"></div></div>
+<div class="bar"><div class="in"><nav class="scroll" id="nav"></nav><button id="lang" class="lg" translate="no"></button><button id="fav" aria-pressed="false"><span data-en="★ Saved">★ 저장</span> <span id="fc">0</span></button><input id="q" type="search" placeholder="용어 검색" aria-label="용어 검색" data-en-ph="Search terms"></div></div>
 <main><section id="why"><h2 data-en="&lt;small&gt;0&lt;/small&gt;Say the term, not “make it premium”"><small>0</small>“고급스럽게” 대신 용어로 말하기</h2>
 <p data-en="An AI can’t produce a texture you can’t name. Naming the exact light, material, lens and composition changes the result far more than switching models.">말로 설명하기 어려운 질감은 AI도 만들지 못합니다. 모델을 바꾸기보다, 원하는 빛·소재·렌즈·구도를 정확한 용어로 지정하는 편이 결과를 훨씬 크게 바꿉니다.</p>
 <div class="why"><div class="box bad"><h3 data-en="Vague">모호한 말</h3><code>a perfume bottle, make it look premium and high-end</code><p class="look" data-en="“Premium” means something different to every model, so you tend to get neon glow or overdone reflections.">“고급스럽게”는 AI마다 해석이 달라서, 번쩍이는 네온이나 과한 반사가 나오기 쉽습니다.</p></div>
@@ -3827,16 +3828,16 @@ draw(el){
 
 }
 </script>
-<script src="v2/a3d.js?v=1797395558"></script>
-<script src="v2/3d_arch.js?v=1797395558"></script>
-<script src="v2/3d_comp.js?v=1797395558"></script>
-<script src="v2/3d_extra.js?v=1797395558"></script>
-<script src="v2/3d_flat.js?v=1797395558"></script>
-<script src="v2/3d_lens.js?v=1797395558"></script>
-<script src="v2/3d_light.js?v=1797395558"></script>
-<script src="v2/3d_material.js?v=1797395558"></script>
-<script src="v2/3d_motion.js?v=1797395558"></script>
-<script src="v2/3d_scene_lc.js?v=1797395558"></script>
+<script src="v2/a3d.js?v=1797399030"></script>
+<script src="v2/3d_arch.js?v=1797399030"></script>
+<script src="v2/3d_comp.js?v=1797399030"></script>
+<script src="v2/3d_extra.js?v=1797399030"></script>
+<script src="v2/3d_flat.js?v=1797399030"></script>
+<script src="v2/3d_lens.js?v=1797399030"></script>
+<script src="v2/3d_light.js?v=1797399030"></script>
+<script src="v2/3d_material.js?v=1797399030"></script>
+<script src="v2/3d_motion.js?v=1797399030"></script>
+<script src="v2/3d_scene_lc.js?v=1797399030"></script>
 
 <script>{for(const t of window.TERMS){const f=window.A3&&window.A3[t.id];if(f){t.draw2=t.draw;t.is3d=true;t.draw=el=>{el.__fb=t.draw2;return window.NO3D?t.draw2(el):f(el)}}}}</script>
 <script>
@@ -3873,7 +3874,7 @@ main.addEventListener('keydown',e=>{const s=e.target.closest('.stage');if(s&&(e.
 document.getElementById('dx').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>stop(ds));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=byN(+b.dataset.c);try{await navigator.clipboard.writeText(t.prompt);b.textContent=U('복사됨','Copied')}catch(_){b.textContent=U('실패','Failed')}setTimeout(()=>b.textContent=U('복사','Copy'),1400)});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp[data-c]');if(!b)return;const t=byN(+b.dataset.c);try{await navigator.clipboard.writeText(t.prompt);b.textContent=U('복사됨','Copied')}catch(_){b.textContent=U('실패','Failed')}setTimeout(()=>b.textContent=U('복사','Copy'),1400)});
 const q=document.getElementById('q'),empty=document.getElementById('empty');
 let onlyFav=false;const filt=()=>{const v=q.value.trim().toLowerCase();let any=0;document.querySelectorAll('.card').forEach(c=>{const t=byN(+c.dataset.n);const hit=(!onlyFav||fav.has(t.id))&&(!v||[t.name,t.kname,t.en,t.desc,t.look,t.prompt,t.on,t.od].join(' ').toLowerCase().includes(v));c.classList.toggle('hide',!hit);any+=hit});document.querySelectorAll('#main section').forEach(s=>s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')));empty.classList.toggle('hide',!!any)};q.addEventListener('input',filt);
 const favB=document.getElementById('fav'),fc=document.getElementById('fc'),chips=document.getElementById('chips'),out=document.getElementById('out'),subj=document.getElementById('subj'),hint=document.getElementById('hint');
@@ -3894,6 +3895,6 @@ show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(sh
 fs.style.cursor='zoom-in';fs.onclick=()=>{const t=picks[(k-1)%picks.length];if(t)open(t.n)};
 }
 </script>
-<script type="module">import("./v2/g3d.js?v=1797395558").catch(e=>{console.warn("3D off",e);window.NO3D=true;dispatchEvent(new Event("g3-ready"))})</script>
+<script type="module">import("./v2/g3d.js?v=1797399030").catch(e=>{console.warn("3D off",e);window.NO3D=true;dispatchEvent(new Event("g3-ready"))})</script>
 </body>
 </html>

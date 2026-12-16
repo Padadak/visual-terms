@@ -10,7 +10,7 @@
   window.LANG = L;
   document.documentElement.lang = L;
   window.tr = (ko, en) => (L === 'en' ? en : ko);
-  window.setLang = l => { try { localStorage.setItem('vt-lang', l); } catch (_) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href; };
+  window.setLang = l => { try { localStorage.setItem('vt-lang', l); } catch (_) {} const u = new URL(location.href); u.searchParams.delete('lang'); u.hash = ''; try { history.scrollRestoration = 'manual'; } catch (_) {} scrollTo(0, 0); location.replace(u.href); };
 
   const KO = /[ㄱ-ㆎ가-힣]/, NUM = /-?\d+(?:\.\d+)?/g;
   window.__seen = new Set(); window.__miss = new Set();
