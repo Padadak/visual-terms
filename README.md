@@ -1,3 +1,11 @@
+# Visual Terms in Motion
+
+120 visual terms (lighting, materials, lenses, color, composition, layout, motion, style, branding, architecture, data viz, AI image control), each shown as a short 3D/motion demo with an English prompt phrase. English by default, 한국어 available.
+
+https://padadak.github.io/visual-terms/
+
+---
+
 # 시각 용어 모션 사전
 
 조명·소재·렌즈·색·구도·레이아웃·모션·스타일·브랜드·건축·데이터 시각화·AI 생성 제어에 관한 시각 용어 120개를, 용어마다 뜻이 드러나는 짧은 애니메이션으로 보여 주는 한 장짜리 웹페이지입니다.

@@ -36,6 +36,57 @@
     x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 12px Pretendard,sans-serif'; x.textAlign = 'center'; x.fillText('카메라', cx, cy + r * 0.78);
   };
 
+  const TAU = Math.PI * 2;
+  // Run an existing 2D animation offscreen and return its canvas + stop fn.
+  window.off2d = (draw2d, W = 560, H = 420) => {
+    const d = document.createElement('div');
+    d.style.cssText = `position:fixed;left:-20000px;top:0;width:${W}px;height:${H}px;pointer-events:none`;
+    document.body.appendChild(d);
+    const stop = draw2d(d);
+    return {canvas: d.querySelector('canvas'), stop: () => { stop && stop(); d.remove(); }};
+  };
+
+  // Flat content shown on a physical object (poster board or screen) standing on a clay table.
+  window.slab3d = (el, draw2d, {kind = 'board', bg = 0xcfc6bb, sway = 5} = {}) => {
+    const src = off2d(draw2d, Math.max(240, el.clientWidth * 0.95 | 0), Math.max(180, el.clientHeight * 0.95 | 0));
+    const stop3 = g3card(el, G => {
+      const T = G.THREE, scene = new T.Scene();
+      scene.background = new T.Color(bg);
+      scene.environment = G.envTex; scene.environmentIntensity = 0.25;
+      const tex = new T.CanvasTexture(src.canvas);
+      tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = G.R.capabilities.getMaxAnisotropy();
+      const face = new T.MeshStandardMaterial({map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: kind === 'screen' ? 0.25 : 0.85});
+      const body = kind === 'screen' ? new T.MeshStandardMaterial({color: 0x1d1e22, roughness: 0.35, metalness: 0.4}) : G.clay(0xeee6da, 0.8);
+      const g = new T.Group(); scene.add(g);
+      const bw = 4, bh = 4 * src.canvas.height / src.canvas.width, depth = kind === 'screen' ? 0.14 : 0.06, rim = kind === 'screen' ? 0.12 : 0.0;
+      const frame = new T.Mesh(new T.BoxGeometry(bw + rim * 2, bh + rim * 2, depth), body);
+      frame.castShadow = frame.receiveShadow = true; g.add(frame);
+      const scr = new T.Mesh(new T.PlaneGeometry(bw, bh), face); scr.position.z = depth / 2 + 0.002; g.add(scr);
+      if (kind === 'screen') { const st = new T.Mesh(new T.CylinderGeometry(0.5, 0.6, 0.08, 40), body); st.position.y = -bh / 2 - rim - 0.62; st.castShadow = true; g.add(st);
+        const neck = new T.Mesh(new T.BoxGeometry(0.3, 0.6, 0.08), body); neck.position.set(0, -bh / 2 - rim - 0.3, -0.05); neck.castShadow = true; g.add(neck); }
+      g.position.y = 0.02;
+      const floorY = kind === 'screen' ? -bh / 2 - rim - 0.66 : -bh / 2 - 0.02;
+      const table = new T.Mesh(new T.PlaneGeometry(40, 40), G.clay(bg, 0.95)); table.rotation.x = -Math.PI / 2; table.position.y = floorY; table.receiveShadow = true; scene.add(table);
+      const wall = new T.Mesh(new T.PlaneGeometry(40, 20), G.clay(bg, 1)); wall.position.z = -1.6; wall.receiveShadow = true; scene.add(wall);
+      if (kind !== 'screen') g.rotation.x = -0.06;
+      const key = new T.DirectionalLight(0xfff4e6, 2.2); key.position.set(-4, 6, 6); key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left: -6, right: 6, top: 6, bottom: -6}); key.shadow.radius = 6; key.shadow.bias = -0.0005;
+      scene.add(key, new T.HemisphereLight(0xffffff, 0x8a7f72, 0.9));
+      const cam = new T.PerspectiveCamera(30, 4 / 3, 0.1, 100);
+      return {scene, cam, g, tex, kind, bh, floorY};
+    }, (S, t) => {
+      S.tex.needsUpdate = true;
+      const a = Math.sin(t * TAU / 12) * sway * Math.PI / 180;
+      S.g.rotation.y = a;
+      const asp = S.cam.aspect || 4 / 3, fill = S.kind === 'screen' ? 0.86 : 0.93;
+      // distance so the 4-wide face fills `fill` of the frame (fit width or height)
+      const vf = Math.tan(15 * Math.PI / 180), need = Math.max(4 / (fill * asp), S.bh / fill) / (2 * vf);
+      const cy = S.kind === 'screen' ? -0.12 : 0;
+      S.cam.position.set(Math.sin(a) * -0.8, cy + 0.15, need); S.cam.lookAt(0, cy, 0);
+    });
+    return () => { stop3 && stop3(); src.stop(); };
+  };
+
   const P = 9; // seconds per loop
   const u = t => ((t % P) + P) % P / P;
 
