@@ -7,3 +7,5 @@
 - 외부 이미지 없이 HTML 한 파일(index.html)로 동작합니다.
 
 원문은 소셜 미디어에 공유된 “시각·소재 전문 용어 120” 목록이며, 설명·정정·애니메이션은 새로 작성했습니다.
+
+3D 두상 모델: Infinite Realities / Lee Perry-Smith 3D 스캔, CC BY 3.0 (v2/assets/LeePerrySmith_License.txt). three.js r170 사용.
