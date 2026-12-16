@@ -18,7 +18,7 @@ const pmrem = new THREE.PMREMGenerator(R);
 const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const base = new URL('.', import.meta.url).href;
-const gltf = await new GLTFLoader().loadAsync(base + 'assets/LeePerrySmith.glb');
+const gltf = await new GLTFLoader().loadAsync(base + 'assets/LeePerrySmith.gltf.json');
 let headGeo = null;
 gltf.scene.traverse(o => { if (o.isMesh && !headGeo) headGeo = o.geometry.clone(); });
 headGeo.computeBoundingBox();
