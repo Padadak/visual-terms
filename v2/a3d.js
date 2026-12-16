@@ -26,14 +26,16 @@
   };
   // Top-view mini diagram: subject circle + light dot at azimuth.
   window.lightMap = (x, w, h, az, {label = '광원'} = {}) => {
-    const r = Math.min(w, h) * 0.085, cx = w - r - 14, cy = h - r - 14;
+    const r = Math.min(w, h) * 0.085, fs = Math.max(9, Math.min(12, r * 0.55)) | 0, cx = w - r - 14, cy = h - r - 8 - fs - 12;
     x.fillStyle = 'rgba(0,0,0,.5)'; x.beginPath(); x.arc(cx, cy, r + 8, 0, 7); x.fill();
     x.strokeStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
     x.fillStyle = '#d8c6b4'; x.beginPath(); x.arc(cx, cy, r * 0.28, 0, 7); x.fill();
     x.fillStyle = '#d8c6b4'; x.beginPath(); x.moveTo(cx - 3, cy + r * .26); x.lineTo(cx + 3, cy + r * .26); x.lineTo(cx, cy + r * .42); x.fill();
     const a = az * Math.PI / 180, lx = cx + Math.sin(a) * r, ly = cy + Math.cos(a) * r;
     x.fillStyle = '#ffd88a'; x.shadowColor = '#ffd88a'; x.shadowBlur = 10; x.beginPath(); x.arc(lx, ly, 5, 0, 7); x.fill(); x.shadowBlur = 0;
-    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 12px Pretendard,sans-serif'; x.textAlign = 'center'; x.fillText('카메라', cx, cy + r * 0.78);
+    x.font = `600 ${fs}px Pretendard,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const lab = trc('카메라'), lw = x.measureText(lab).width + 10, ly2 = cy + r + 8 + fs + 2;
+    x.fillStyle = 'rgba(0,0,0,.5)'; x.beginPath(); x.roundRect(cx - lw / 2, ly2 - fs - 2, lw, fs + 7, 6); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(lab, cx, ly2);
   };
 
   const TAU = Math.PI * 2;
